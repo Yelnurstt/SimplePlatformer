@@ -44,13 +44,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a3c5e7f1b2d4a6c8e0f2a4c6e8b1d3f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Juice
-  hitFx: {fileID: 0}
-  enemyDeathFx: {fileID: 0}
-  playerDeathFx: {fileID: 0}
-  coinFx: {fileID: 0}
-  heartFx: {fileID: 0}
-  landDustFx: {fileID: 0}
-  winFx: {fileID: 0}
+  hitFx: {fileID: 851716034620923549, guid: 170795028301a45f5bca482f29d48c80, type: 3}
+  enemyDeathFx: {fileID: 181657817166357532, guid: ff7d5ec09bc03e20af2529cad670a838, type: 3}
+  playerDeathFx: {fileID: 402584645648192998, guid: e08409f0cb348bfb23b6bd8ff306dc01, type: 3}
+  coinFx: {fileID: 369815737585343074, guid: a37e37286e08d514e37d37395d3c6201, type: 3}
+  heartFx: {fileID: 498886893322456805, guid: 72c8dd98b0e04e90434cbf26fc559a25, type: 3}
+  landDustFx: {fileID: 607723194334299823, guid: 5b33199985cf3a6b2dedf12233df56d4, type: 3}
+  winFx: {fileID: 401791363700038467, guid: 90bb34803c4641108cce89147da8d02e, type: 3}
   hitShakeTime: 0.15
   hitShakeStrength: 0.08
   bigShakeTime: 0.25

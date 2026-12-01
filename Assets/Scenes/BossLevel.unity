@@ -1362,6 +1362,7 @@ GameObject:
   - component: {fileID: 647832810}
   - component: {fileID: 647832813}
   - component: {fileID: 647832814}
+  - component: {fileID: 1702614450}
   m_Layer: 0
   m_Name: Boss
   m_TagString: Untagged
@@ -1441,7 +1442,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: cc388b668f2e344e0978f434797b143c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -3648,6 +3649,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelLoader
   level: {fileID: 11400000, guid: 996371c44c15430387801969b9f6649e, type: 2}
   timerText: {fileID: 4100000004}
+--- !u!114 &1702614450
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 647832809}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e6a8c0e2b4d6f8a0c2e4a6c8e0b2d4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dissolve
+  time: 0.6
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
