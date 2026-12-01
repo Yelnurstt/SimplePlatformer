@@ -29,9 +29,16 @@ public class EnemyHealth : MonoBehaviour
 
         if (hp <= 0)
         {
-            Destroy(gameObject);
+            Juice.Instance.EnemyDeath(transform.position);   // burst + big shake
+
+            // Burn away with the Dissolve shader (only when effects are ON)
+            Dissolve dissolve = GetComponent<Dissolve>();
+            if (Juice.On && dissolve != null) dissolve.Play();
+            else Destroy(gameObject);
             return;
         }
+
+        Juice.Instance.EnemyHit(transform.position);   // sparks + small shake + hit stop
 
         if (sr != null)
             StartCoroutine(Flash());

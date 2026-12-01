@@ -127,7 +127,7 @@ public class AudioManager : MonoBehaviour
         PlayMusic(isMenu ? menuMusic : levelMusic);
 
         // Click sound on every UI button in the scene (also hidden pause panels)
-        Button[] buttons = FindObjectsByType<Button>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        Button[] buttons = FindObjectsByType<Button>(FindObjectsInactive.Include);
         foreach (Button b in buttons)
             b.onClick.AddListener(PlayClick);
     }

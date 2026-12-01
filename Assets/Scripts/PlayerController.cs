@@ -20,6 +20,7 @@ public class PlayerController : MonoBehaviour
     private SpriteRenderer sr;
     private Vector2 moveInput;
     private bool grounded = false;
+    private float fallSpeed;   // vertical speed in the air, for landing dust
     private int coinsCollected = 0;
 
     void Awake()
@@ -71,7 +72,17 @@ public class PlayerController : MonoBehaviour
         // Check the ground every physics step instead of Enter/Exit events.
         // Old way broke on the seam between two ground pieces:
         // Exit from piece A came after Enter on piece B -> "not grounded".
+        bool wasGrounded = grounded;
         grounded = rb.IsTouching(groundFilter);
+
+        // Landing: was in the air, falling fast enough -> dust under the feet
+        if (grounded && !wasGrounded && fallSpeed < -3f)
+        {
+            Collider2D col = GetComponent<Collider2D>();
+            Juice.Instance.Land(new Vector3(transform.position.x, col.bounds.min.y, 0f));
+        }
+        if (!grounded)
+            fallSpeed = rb.linearVelocity.y;   // remember the speed before touching down
 
         // Right after a jump the feet still touch the ground for one step;
         // the speed check stops that from counting as "on the ground".
@@ -92,7 +103,7 @@ public class PlayerController : MonoBehaviour
             sr.flipX = moveInput.x < 0f;
         }
 
-        if (transform.position.y < LevelLoader.Instance.Level.fallDeathY)
+        if (transform.position.y < LevelLoader.Instance.Level.fallDeathY && !LevelLoader.Instance.IsFinished)
         {
             RestartLevel();
         }

@@ -11,6 +11,7 @@ public class Coin : MonoBehaviour
         if (player != null)
         {
             player.CollectCoin();
+            Juice.Instance.Coin(transform.position);
 
             if (pickupSound != null)
             {
