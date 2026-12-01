@@ -6,14 +6,19 @@ public class PauseMenu : MonoBehaviour
 {
     public GameObject pausePanel;
 
+    // Juice checks this: a hit stop must not end the pause
+    public static bool IsPaused { get; private set; }
+
     void Start()
     {
+        IsPaused = false;
         Time.timeScale = 1f;
         pausePanel.SetActive(false);
     }
 
     public void Pause()
     {
+        IsPaused = true;
         pausePanel.SetActive(true);
         Time.timeScale = 0f;
         AudioManager.Instance.SetPaused(true);    // music goes soft and muffled
@@ -21,6 +26,7 @@ public class PauseMenu : MonoBehaviour
 
     public void Resume()
     {
+        IsPaused = false;
         Time.timeScale = 1f;
         pausePanel.SetActive(false);
         AudioManager.Instance.SetPaused(false);
@@ -28,6 +34,7 @@ public class PauseMenu : MonoBehaviour
 
     public void Restart()
     {
+        IsPaused = false;
         Time.timeScale = 1f;
         SceneManager.LoadScene(
             SceneManager.GetActiveScene().buildIndex
@@ -36,6 +43,7 @@ public class PauseMenu : MonoBehaviour
 
     public void MainMenu()
     {
+        IsPaused = false;
         Time.timeScale = 1f;
         SceneManager.LoadScene("MainMenu");
     }

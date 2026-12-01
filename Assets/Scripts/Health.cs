@@ -32,7 +32,8 @@ public class Health : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
-        if (invincible) return;
+        if (invincible || hp <= 0) return;
+        if (LevelLoader.Instance != null && LevelLoader.Instance.IsFinished) return;   // level already won
 
         hp -= damage;
         UpdateHPText();
@@ -46,12 +47,25 @@ public class Health : MonoBehaviour
         if (hp <= 0)
         {
             AudioManager.Instance.PlayDeath();   // death + lose sound, they survive the reload
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            Juice.Instance.PlayerDeath(transform.position);
+            StartCoroutine(DieAndRestart());
         }
         else
         {
+            Juice.Instance.PlayerHurt();
             StartCoroutine(Invincibility());
         }
+    }
+
+    // Hide the player for 0.7 s so the death burst can be seen, then restart.
+    // Without the wait the reload would delete the particles at once.
+    IEnumerator DieAndRestart()
+    {
+        sr.enabled = false;
+        GetComponent<PlayerController>().enabled = false;
+        GetComponent<Rigidbody2D>().simulated = false;
+        yield return new WaitForSeconds(0.7f);
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
     public void Heal(int amount)

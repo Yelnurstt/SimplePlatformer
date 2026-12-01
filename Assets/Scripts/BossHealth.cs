@@ -31,9 +31,13 @@ public class BossHealth : MonoBehaviour
         AudioManager.Instance.PlayRandom(hitSounds, 0.9f);
         Debug.Log("Boss HP: " + hp);
 
+        if (hp > 0)
+            Juice.Instance.EnemyHit(transform.position);
+
         if (hp <= 0)
         {
             Debug.Log("Boss Defeated!");
+            Juice.Instance.EnemyDeath(transform.position);
             LevelLoader.Instance.CompleteLevel();   // next scene comes from Level_03
         }
     }

@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
@@ -14,6 +15,7 @@ public class LevelLoader : MonoBehaviour
     [SerializeField] private TMP_Text timerText;   // "Time: 87"
 
     public LevelData Level => level;
+    public bool IsFinished => finished;   // won or time up: no more damage
 
     private float timeLeft;
     private bool finished;
@@ -69,6 +71,17 @@ public class LevelLoader : MonoBehaviour
         float timeUsed = level.timeLimit - timeLeft;
         SaveManager.Instance.LevelCompleted(level.levelNumber, timeUsed);
 
+        StartCoroutine(WinAndLoadNext());
+    }
+
+    // Confetti on the player, 1 s to enjoy it, then the next scene
+    IEnumerator WinAndLoadNext()
+    {
+        PlayerController player = FindAnyObjectByType<PlayerController>();
+        if (player != null)
+            Juice.Instance.Win(player.transform.position + Vector3.up);
+
+        yield return new WaitForSecondsRealtime(1f);
         SceneManager.LoadScene(level.nextScene);
     }
 }

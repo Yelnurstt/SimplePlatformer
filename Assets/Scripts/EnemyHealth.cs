@@ -29,9 +29,12 @@ public class EnemyHealth : MonoBehaviour
 
         if (hp <= 0)
         {
+            Juice.Instance.EnemyDeath(transform.position);   // burst + big shake
             Destroy(gameObject);
             return;
         }
+
+        Juice.Instance.EnemyHit(transform.position);   // sparks + small shake + hit stop
 
         if (sr != null)
             StartCoroutine(Flash());

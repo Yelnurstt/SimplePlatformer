@@ -12,6 +12,7 @@ public class HeartPickup : MonoBehaviour
         if (playerHealth != null)
         {
             playerHealth.Heal(items.heartHeal);
+            Juice.Instance.Heart(transform.position);
             Destroy(gameObject);
         }
     }
