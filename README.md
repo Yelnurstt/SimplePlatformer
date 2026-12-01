@@ -66,3 +66,11 @@ All sounds and both music tracks are **own work**. They are generated from simpl
 - Music and SFX sliders in the main menu, in decibels (Log10 × 20), saved in `save.json`.
 - Pause: the Paused snapshot makes the music quieter and muffled (Lowpass 800 Hz).
 - Variation: random pitch 0.92–1.08 on effects, 3 versions of the hit sound.
+
+## Assignment 13 — Juice Pass
+
+- Render pipeline: URP with the 2D Renderer. Global Volume in Level1, Level2 and BossLevel: Bloom, Color Adjustments, Vignette.
+- Particles on 7 events: enemy/boss hit, enemy death, player death, coin, heart, landing dust, level complete (`Assets/Effects`).
+- Shader Graph: `Dissolve` (material `EnemyDissolve`) burns enemies and the boss on death.
+- Screen shake and 0.05 s hit stop (time always comes back, pause is safe).
+- The FPS label at the top of the screen is a button: FX ON / OFF for before/after.

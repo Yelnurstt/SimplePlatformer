@@ -117,3 +117,39 @@ flowchart LR
 | Gameplay scripts | Only call AudioManager.Instance.PlaySfx / PlayRandom / PlayDeath / PlayWin / PlayLose |
 
 Why the slider is on **Music** and the pause effect on its child **Tracks**: after `SetFloat("MusicVol")` the script owns that volume and a snapshot cannot move it.
+
+# Script map — Assignment 13 (juice)
+
+```mermaid
+flowchart LR
+    EH[EnemyHealth / BossHealth] -- EnemyHit / EnemyDeath --> J
+    H[Health<br/>hurt, death] -- PlayerHurt / PlayerDeath --> J
+    CO[Coin / HeartPickup] -- Coin / Heart --> J
+    PC[PlayerController<br/>landing] -- Land --> J
+    LL[LevelLoader<br/>CompleteLevel] -- Win --> J
+
+    J[Juice<br/>Resources prefab, DontDestroyOnLoad<br/>static On = FX switch] --> FX[7 particle prefabs<br/>Assets/Effects]
+    J --> CS[CameraShake<br/>offset after CameraFollow]
+    J --> HS[Hit stop<br/>timeScale 0 for 0.05 s<br/>realtime, pause-safe]
+    J --> VO[Global Volume<br/>Bloom, Color Adjustments, Vignette]
+    J --> FPS[FPS button<br/>FX ON / OFF]
+    EH -- Play --> DI[Dissolve<br/>MaterialPropertyBlock _Dissolve 0 to 1]
+    DI --> SG[Shader Graph Dissolve<br/>material EnemyDissolve]
+```
+
+| Event | Particles | Shake | Hit stop | Other |
+|---|---|---|---|---|
+| Enemy / boss hit | HitFx sparks | small | 0.05 s | white flash |
+| Enemy / boss death | EnemyDeathFx | big | 0.075 s | Dissolve shader |
+| Player hurt | — | small | — | |
+| Player death | PlayerDeathFx | big | — | sprite hides, restart after 0.7 s |
+| Coin / heart | CoinFx / HeartFx | — | — | |
+| Landing | LandDustFx | — | — | only after a real fall |
+| Level complete | WinFx | — | — | next scene after 1 s |
+
+| Script | Job |
+|---|---|
+| Juice | One place for all game feel: spawns effects, shake, hit stop, FX switch, FPS counter, turns the Volume on/off |
+| CameraShake | Shake as an offset, runs after CameraFollow |
+| Dissolve | Turns the dead enemy off and burns the sprite in 0.6 s |
+| Gameplay scripts | Only call Juice.Instance.EnemyHit / EnemyDeath / PlayerHurt / PlayerDeath / Coin / Heart / Land / Win |
