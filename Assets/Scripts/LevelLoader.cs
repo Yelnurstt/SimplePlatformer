@@ -89,6 +89,12 @@ public class LevelLoader : MonoBehaviour
             Juice.Instance.Win(player.transform.position + Vector3.up);
 
         yield return new WaitForSecondsRealtime(1f);
-        SceneManager.LoadScene(level.nextScene);
+
+        // A natural break: the interstitial may show here (max once per 3 min),
+        // then the next scene loads. Never during a level.
+        if (Ads.Instance != null)
+            Ads.Instance.ShowInterstitialThen(() => SceneManager.LoadScene(level.nextScene));
+        else
+            SceneManager.LoadScene(level.nextScene);
     }
 }

@@ -27,6 +27,13 @@ public class LocalizedText : MonoBehaviour
         Lang.Changed -= Apply;
     }
 
+    // For copies of a button made in code (MainMenuUI)
+    public void SetKey(string newKey)
+    {
+        key = newKey;
+        Apply();
+    }
+
     void Apply()
     {
         if (!string.IsNullOrEmpty(key)) text.text = Lang.T(key);
