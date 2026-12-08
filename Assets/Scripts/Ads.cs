@@ -33,6 +33,8 @@ public class Ads : MonoBehaviour
     const float FullScreenGap = 180f;   // s: at least 3 minutes between full-screen ads
 
     private bool started;                // MobileAds is initialized
+    private volatile bool consentDone;   // set by the UMP callback (may come on another thread)
+    private bool consentChecked;         // TryStartAds already ran once
     private BannerView banner;
     private InterstitialAd inter;
     private RewardedAd rewarded;
@@ -70,25 +72,33 @@ public class Ads : MonoBehaviour
             if (updateError != null)
             {
                 Debug.LogWarning("Consent update failed: " + updateError.Message);
-                MobileAdsEventExecutor.ExecuteInUpdate(TryStartAds);
+                consentDone = true;
                 return;
             }
             ConsentForm.LoadAndShowConsentFormIfRequired((FormError formError) =>
-                MobileAdsEventExecutor.ExecuteInUpdate(TryStartAds));
+            {
+                if (formError != null) Debug.LogWarning("Consent form: " + formError.Message);
+                consentDone = true;
+            });
         });
     }
 
-#if UNITY_EDITOR
-    // The UMP consent SDK has no real form in the Editor; if its callback
-    // never arrives, start the (placeholder) ads after 3 s anyway
+    // MobileAdsEventExecutor only runs after MobileAds.Initialize, so it cannot
+    // carry the consent callback (on iPhone it never fired). We poll a flag here
+    // instead. If the callback never comes, we stop waiting after 8 s.
     void Update()
     {
-        if (!started && Time.realtimeSinceStartup > 3f) TryStartAds();
-    }
+        if (consentChecked) return;
+#if UNITY_EDITOR
+        if (Time.realtimeSinceStartup > 3f) consentDone = true;   // no real form in the Editor
 #endif
+        if (consentDone || Time.realtimeSinceStartup > 8f) TryStartAds();
+    }
 
     void TryStartAds()
     {
+        if (consentChecked) return;
+        consentChecked = true;
         bool allowed = ConsentInformation.CanRequestAds();
 #if UNITY_EDITOR
         allowed = true;   // the Editor shows placeholder ads only, no real data

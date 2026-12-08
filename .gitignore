@@ -60,6 +60,9 @@ sysinfo.txt
 # Builds
 *.apk
 *.aab
+*.keystore
+*.jks
+/Builds/
 *.unitypackage
 *.unitypackage.meta
 *.app
