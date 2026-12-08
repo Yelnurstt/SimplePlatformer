@@ -22,4 +22,6 @@ MonoBehaviour:
   fallDeathY: -6
   enemies:
   - prefab: {fileID: 227751933, guid: 7596e95a85fd4f91a5cbb0282e05fbc8, type: 3}
-    position: {x: 2.3, y: -2.08}
+    position: {x: 25, y: -2.08}
+  - prefab: {fileID: 227751933, guid: 7596e95a85fd4f91a5cbb0282e05fbc8, type: 3}
+    position: {x: 9.5, y: -2.08}

@@ -26,6 +26,7 @@ public class Juice : MonoBehaviour
     [SerializeField] private ParticleSystem heartFx;        // small red sparkle
     [SerializeField] private ParticleSystem landDustFx;     // dust under the feet
     [SerializeField] private ParticleSystem winFx;          // confetti
+    [SerializeField] private ParticleSystem castFx;         // magic flash at the hand when shooting
 
     [Header("Shake (camera offset, decays to 0)")]
     [SerializeField] private float hitShakeTime = 0.15f;
@@ -112,6 +113,7 @@ public class Juice : MonoBehaviour
     public void Heart(Vector3 pos) { if (On) Spawn(heartFx, pos); }
     public void Land(Vector3 feet) { if (On) Spawn(landDustFx, feet); }
     public void Win(Vector3 pos) { if (On) Spawn(winFx, pos); }
+    public void Cast(Vector3 pos) { if (On) Spawn(castFx, pos); }
 
     // ---------- tools ----------
 
