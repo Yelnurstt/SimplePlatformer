@@ -1,0 +1,25 @@
+key	en	ru	kk
+level_1	Level 1	Уровень 1	1-деңгей
+level_2	Level 2	Уровень 2	2-деңгей
+level_3	Boss	Босс	Босс
+locked	LOCKED	ЗАКРЫТО	ЖАБЫҚ
+best	Best: {0}s	Рекорд: {0} с	Рекорд: {0} с
+quit	QUIT	ВЫХОД	ШЫҒУ
+reset	RESET PROGRESS	СБРОСИТЬ ПРОГРЕСС	ПРОГРЕСТІ ӨШІРУ
+confirm_reset	Delete all progress?	Удалить весь прогресс?	Бүкіл прогресті өшіресіз бе?
+yes	YES	ДА	ИӘ
+no	NO	НЕТ	ЖОҚ
+music	Music	Музыка	Музыка
+sfx	Sound effects	Звуки	Дыбыстар
+resume	RESUME	ПРОДОЛЖИТЬ	ЖАЛҒАСТЫРУ
+restart	RESTART	ЗАНОВО	ҚАЙТА БАСТАУ
+main_menu	MAIN MENU	ГЛАВНОЕ МЕНЮ	БАСТЫ МӘЗІР
+coins	Coins: {0}/{1}	Монеты: {0}/{1}	Тиындар: {0}/{1}
+hp	HP: {0}/{1}	Жизни: {0}/{1}	Өмір: {0}/{1}
+time	Time: {0}	Время: {0}	Уақыт: {0}
+boss_hp	BOSS: {0}/{1}	БОСС: {0}/{1}	БОСС: {0}/{1}
+you_win	YOU WIN!	ПОБЕДА!	ЖЕҢІС!
+you_died	YOU DIED	ВЫ ПОГИБЛИ	СІЗ ҚАЗА ТАПТЫҢЫЗ
+extra_life	+1 LIFE (AD)	+1 ЖИЗНЬ (РЕКЛАМА)	+1 ӨМІР (ЖАРНАМА)
+privacy	Privacy policy	Политика конфиденциальности	Құпиялылық саясаты
+privacy_options	Privacy options	Настройки конфиденциальности	Құпиялылық баптаулары

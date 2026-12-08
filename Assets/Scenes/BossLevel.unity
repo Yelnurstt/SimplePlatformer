@@ -1803,6 +1803,7 @@ GameObject:
   - component: {fileID: 958173225}
   - component: {fileID: 958173227}
   - component: {fileID: 958173226}
+  - component: {fileID: 1237315561}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -2186,6 +2187,7 @@ GameObject:
   - component: {fileID: 1059926975}
   - component: {fileID: 1059926977}
   - component: {fileID: 1059926976}
+  - component: {fileID: 1326312040}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -2460,6 +2462,7 @@ GameObject:
   - component: {fileID: 1257019100}
   - component: {fileID: 1257019102}
   - component: {fileID: 1257019101}
+  - component: {fileID: 1543175939}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -3766,3 +3769,42 @@ SceneRoots:
   - {fileID: 647832812}
   - {fileID: 1920012543}
   - {fileID: 1717914614}
+--- !u!114 &1237315561
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 958173224}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23292724e3444d27827079a55a94ee5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: resume
+--- !u!114 &1326312040
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1059926974}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23292724e3444d27827079a55a94ee5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: restart
+--- !u!114 &1543175939
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1257019099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23292724e3444d27827079a55a94ee5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: main_menu

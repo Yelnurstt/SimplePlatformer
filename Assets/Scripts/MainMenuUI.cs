@@ -43,7 +43,57 @@ public class MainMenuUI : MonoBehaviour
         noButton.onClick.AddListener(() => confirmPanel.SetActive(false));
         yesButton.onClick.AddListener(ResetProgress);
 
+        MakeLanguageButtons();
+        Lang.Changed += RefreshLevels;   // level buttons are built in code
         RefreshLevels();
+    }
+
+    void OnDestroy()
+    {
+        Lang.Changed -= RefreshLevels;
+        Lang.Changed -= MarkLanguage;
+    }
+
+    // Three small buttons in the top-right corner: ҚАЗ · РУС · ENG.
+    // They are copies of the Reset button, so they look like the rest of the menu.
+    void MakeLanguageButtons()
+    {
+        string[] codes = { "kk", "ru", "en" };
+        string[] names = { "ҚАЗ", "РУС", "ENG" };
+
+        for (int i = 0; i < codes.Length; i++)
+        {
+            Button b = Instantiate(resetButton, resetButton.transform.parent);
+            b.name = "Lang_" + codes[i];
+            b.onClick.RemoveAllListeners();
+            LocalizedText copied = b.GetComponentInChildren<LocalizedText>();
+            if (copied != null) Destroy(copied);
+
+            RectTransform rt = (RectTransform)b.transform;
+            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(1f, 1f);
+            rt.sizeDelta = new Vector2(130f, 70f);
+            rt.anchoredPosition = new Vector2(-30f - (codes.Length - 1 - i) * 145f, -30f);
+
+            string code = codes[i];
+            TMP_Text label = b.GetComponentInChildren<TMP_Text>();
+            label.text = names[i];
+            b.onClick.AddListener(() => Lang.Set(code));
+            languageLabels.Add(code, label);
+        }
+
+        Lang.Changed += MarkLanguage;
+        MarkLanguage();
+    }
+
+    private readonly System.Collections.Generic.Dictionary<string, TMP_Text> languageLabels =
+        new System.Collections.Generic.Dictionary<string, TMP_Text>();
+
+    // The chosen language is underlined
+    void MarkLanguage()
+    {
+        foreach (var pair in languageLabels)
+            if (pair.Value != null)
+                pair.Value.fontStyle = pair.Key == Lang.Current ? FontStyles.Underline | FontStyles.Bold : FontStyles.Normal;
     }
 
     // Read the save and show each level as open or locked
@@ -58,16 +108,16 @@ public class MainMenuUI : MonoBehaviour
 
             levelButtons[i].interactable = unlocked;
 
-            string text = level.levelName;
+            string text = Lang.T("level_" + level.levelNumber);
             if (!unlocked)
             {
-                text += "\n<size=28>LOCKED</size>";
+                text += "\n<size=28>" + Lang.T("locked") + "</size>";
             }
             else
             {
                 float best = save.GetBestTime(level.levelNumber);
                 if (best > 0f)
-                    text += "\n<size=28>Best: " + Mathf.CeilToInt(best) + "s</size>";
+                    text += "\n<size=28>" + Lang.T("best", Mathf.CeilToInt(best)) + "</size>";
             }
 
             levelButtons[i].GetComponentInChildren<TMP_Text>().text = text;

@@ -130,6 +130,7 @@ GameObject:
   - component: {fileID: 94307947}
   - component: {fileID: 94307949}
   - component: {fileID: 94307948}
+  - component: {fileID: 1343618761}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -4328,6 +4329,7 @@ GameObject:
   - component: {fileID: 1869236861}
   - component: {fileID: 1869236863}
   - component: {fileID: 1869236862}
+  - component: {fileID: 1966923399}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -4723,6 +4725,7 @@ GameObject:
   - component: {fileID: 2066924299}
   - component: {fileID: 2066924301}
   - component: {fileID: 2066924300}
+  - component: {fileID: 1793523706}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -7617,3 +7620,42 @@ SceneRoots:
   - {fileID: 363582500}
   - {fileID: 1586225341}
   - {fileID: 1517564540}
+--- !u!114 &1343618761
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 94307946}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23292724e3444d27827079a55a94ee5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: main_menu
+--- !u!114 &1966923399
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1869236860}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23292724e3444d27827079a55a94ee5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: restart
+--- !u!114 &1793523706
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2066924298}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23292724e3444d27827079a55a94ee5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: resume

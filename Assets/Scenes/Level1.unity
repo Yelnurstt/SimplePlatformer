@@ -376,6 +376,7 @@ GameObject:
   - component: {fileID: 121901525}
   - component: {fileID: 121901527}
   - component: {fileID: 121901526}
+  - component: {fileID: 1654394833}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -1895,6 +1896,7 @@ GameObject:
   - component: {fileID: 667459675}
   - component: {fileID: 667459677}
   - component: {fileID: 667459676}
+  - component: {fileID: 1865285328}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -3134,6 +3136,7 @@ GameObject:
   - component: {fileID: 1207473649}
   - component: {fileID: 1207473651}
   - component: {fileID: 1207473650}
+  - component: {fileID: 1957472159}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -4735,3 +4738,42 @@ SceneRoots:
   - {fileID: 363582500}
   - {fileID: 445935309}
   - {fileID: 8561210}
+--- !u!114 &1654394833
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 121901524}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23292724e3444d27827079a55a94ee5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: resume
+--- !u!114 &1865285328
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 667459674}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23292724e3444d27827079a55a94ee5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: restart
+--- !u!114 &1957472159
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1207473648}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23292724e3444d27827079a55a94ee5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: main_menu

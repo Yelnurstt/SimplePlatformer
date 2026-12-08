@@ -95,7 +95,7 @@ public class Health : MonoBehaviour
     {
         if (hpText != null)
         {
-            hpText.text = "HP: " + hp + "/" + stats.maxHp;
+            hpText.text = Lang.T("hp", hp, stats.maxHp);
         }
     }
 }

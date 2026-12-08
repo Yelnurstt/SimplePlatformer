@@ -27,4 +27,8 @@ public class SaveData
     // Settings: slider values 0..1 (AudioManager turns them into decibels)
     public float musicVolume = 0.8f;
     public float sfxVolume = 0.8f;
+
+    // Language: "kk", "ru" or "en" ("" = not chosen yet, use the phone's language).
+    // A new field needs no version change: old files simply load it as "".
+    public string language = "";
 }
