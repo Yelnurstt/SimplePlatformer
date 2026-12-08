@@ -44,7 +44,7 @@ public class PlayerShooter : MonoBehaviour
         Vector3 spawnPosition = transform.position
             + new Vector3(facing * spawnOffset, 0f, 0f);
 
-        GameObject bullet = Instantiate(
+        GameObject bullet = Pool.Get(   // reused bullet, not a new one
             bulletPrefab,
             spawnPosition,
             Quaternion.identity

@@ -34,7 +34,7 @@ public class BossShooter : MonoBehaviour
         Vector3 spawnPosition = transform.position
             + (Vector3)(direction * spawnOffset);
 
-        BossProjectile bullet = Instantiate(
+        BossProjectile bullet = Pool.Get(   // reused bullet, not a new one
             projectilePrefab,
             spawnPosition,
             Quaternion.identity
