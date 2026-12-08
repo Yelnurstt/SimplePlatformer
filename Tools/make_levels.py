@@ -262,6 +262,7 @@ def add_decor(dst, src, items):
         sr = dst.doc(dst.comp(go, "212"))
         sr[3] = re.sub(r"m_Sprite: \{[^}]*\}", "m_Sprite: {fileID: %s, guid: %s, type: 3}" % (DECOR_FILE_ID, guid), sr[3], 1)
         sr[3] = re.sub(r"m_SortingOrder: -?\d+", "m_SortingOrder: -1", sr[3], 1)
+        sr[3] = re.sub(r"m_Color: \{[^}]*\}", "m_Color: {r: 1, g: 1, b: 1, a: 1}", sr[3], 1)   # the Heart is tinted
         g[3] = re.sub(r"(?m)^  m_Layer: \d+", "  m_Layer: 0", g[3], 1)
         g[3] = re.sub(r"(?m)^  m_TagString: .*", "  m_TagString: Untagged", g[3], 1)
 

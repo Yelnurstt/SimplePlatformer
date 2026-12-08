@@ -4,11 +4,11 @@ This is my 2D mobile platform game made in Unity 6. I started it for my midterm 
 
 ## About the game
 
-The player runs, jumps, collects coins, and avoids spikes and enemies. You need to collect three coins to open the exit. There are two normal levels and a final boss level. The boss has 3 HP.
+The player runs, jumps, collects coins, and avoids spikes and enemies. You need to collect all coins to open the portal. There are two normal levels and a final boss level. In the store the game is called **Pixel Portal Run**.
 
 ## Screens and controls
 
-- **Main Menu:** Play and Quit.
+- **Main Menu:** level select, Music/SFX volume, reset progress, language (ҚАЗ/РУС/ENG), privacy policy, Quit.
 - **Game HUD:** coins, HP, joystick, Jump and Pause. The boss level also uses Fire.
 - **Pause Menu:** Resume, Restart and Main Menu.
 - **Mobile controls:** on-screen joystick and buttons.
@@ -74,3 +74,14 @@ All sounds and both music tracks are **own work**. They are generated from simpl
 - Shader Graph: `Dissolve` (material `EnemyDissolve`) burns enemies and the boss on death.
 - Screen shake and 0.05 s hit stop (time always comes back, pause is safe).
 - The FPS label at the top of the screen is a button: FX ON / OFF for before/after.
+
+## Assignment 14–15 — Release Sprint
+
+- **Ads (Google AdMob, test units only):** consent (UMP) first; banner only in menus; interstitial only between levels, at most once per 3 minutes; rewarded "+1 life" on the death screen, given only when the ad is watched to the end.
+- **Privacy policy:** https://yelnurstt.github.io/SimplePlatformer/privacy.html (Privacy button in the main menu).
+- **Performance:** object pooling for bullets and particle effects (`Pool`), counter "pool: new · reused" under the FPS label.
+- **Languages:** Қазақша, Русский, English (buttons in the top-right corner of the menu); the choice is saved.
+- **Store page:** `docs/store/` — icon 512×512, feature graphic 1024×500, texts in three languages (https://yelnurstt.github.io/SimplePlatformer/store/).
+- **Polish:** Level 1 and the boss level are now side-scrolling runs, new ground art and decorations, portal pull-in animation, magic flash when shooting, restyled main menu.
+- **Tools:** `Tools/make_levels.py`, `Tools/make_art.py`, `Tools/make_store_art.py` (own art and level layouts).
+

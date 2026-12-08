@@ -366,7 +366,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
   m_AnchoredPosition: {x: 0, y: -309}
-  m_SizeDelta: {x: 900, y: 120}
+  m_SizeDelta: {x: 1500, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &718500830
 MonoBehaviour:
@@ -388,7 +388,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: SIMPLE PLATFORMER
+  m_text: Pixel Portal Run
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -415,8 +415,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 80
-  m_fontSizeBase: 80
+  m_fontSize: 110
+  m_fontSizeBase: 110
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 20
@@ -479,6 +479,7 @@ GameObject:
   - component: {fileID: 723655565}
   - component: {fileID: 723655564}
   - component: {fileID: 500000076}
+  - component: {fileID: 1384059791}
   m_Layer: 0
   m_Name: MenuManager
   m_TagString: Untagged
@@ -486,6 +487,28 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &1384059791
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 723655563}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 708ca0e1bb084c7988557b56c05b0f28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuDecor
+  dirt: {fileID: 1797164055380252450, guid: c45ea88c351824362bd33027e1a083c9, type: 3}
+  grass: {fileID: -734559774190585412, guid: e43e770e70e0a4fae81303929fe999b3, type: 3}
+  groundTop: -4.1
+  player: {fileID: 21300000, guid: 60d5077c9ba114e6198279b2616e1a0c, type: 3}
+  portal: {fileID: 2189510010676529607, guid: 0db80f56de9204ff998dd405f62a0849, type: 3}
+  slime: {fileID: 57143679002208007, guid: 5f841f21bf03a45d28f1a435868b65b5, type: 3}
+  coin: {fileID: -3338749442709606003, guid: d220a7435ed9b4167a691c30a7078f2b, type: 3}
+  bush: {fileID: 4606908045521496030, guid: 6c578cb412a2436eb895e5c915ad4761, type: 3}
+  flowers: {fileID: 4606908045521496030, guid: 313fe132215045efab3d664e1b20ab45, type: 3}
+  rock: {fileID: 4606908045521496030, guid: d04eeb7d89d84e989a2f1277125e5d28, type: 3}
 --- !u!114 &723655564
 MonoBehaviour:
   m_ObjectHideFlags: 0
