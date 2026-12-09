@@ -20,4 +20,10 @@ MonoBehaviour:
   coinsToOpenExit: 0
   timeLimit: 120
   fallDeathY: -6
-  enemies: []
+  enemies:
+  - prefab: {fileID: 227751933, guid: 7596e95a85fd4f91a5cbb0282e05fbc8, type: 3}
+    position: {x: 11.5, y: -2.08}
+  - prefab: {fileID: 496907612, guid: f8c1d96d5a6144758794d9689cfb0b4b, type: 3}
+    position: {x: 25, y: -2.08}
+  - prefab: {fileID: 2027751933, guid: b837156a51e143439efd766831f38e63, type: 3}
+    position: {x: 32, y: -2.08}

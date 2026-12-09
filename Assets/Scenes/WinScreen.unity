@@ -209,6 +209,7 @@ GameObject:
   - component: {fileID: 718500829}
   - component: {fileID: 718500831}
   - component: {fileID: 718500830}
+  - component: {fileID: 1461477966}
   m_Layer: 5
   m_Name: TitleText
   m_TagString: Untagged
@@ -482,6 +483,7 @@ GameObject:
   - component: {fileID: 994496475}
   - component: {fileID: 994496477}
   - component: {fileID: 994496476}
+  - component: {fileID: 1673175305}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -853,3 +855,29 @@ SceneRoots:
   - {fileID: 1077314766}
   - {fileID: 201180425}
   - {fileID: 723655565}
+--- !u!114 &1461477966
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 718500828}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23292724e3444d27827079a55a94ee5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: you_win
+--- !u!114 &1673175305
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 994496474}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23292724e3444d27827079a55a94ee5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedText
+  key: main_menu

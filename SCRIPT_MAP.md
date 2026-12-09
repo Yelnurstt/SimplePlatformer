@@ -153,3 +153,35 @@ flowchart LR
 | CameraShake | Shake as an offset, runs after CameraFollow |
 | Dissolve | Turns the dead enemy off and burns the sprite in 0.6 s |
 | Gameplay scripts | Only call Juice.Instance.EnemyHit / EnemyDeath / PlayerHurt / PlayerDeath / Coin / Heart / Land / Win |
+
+# Script map — Assignment 14–15 (release)
+
+```mermaid
+flowchart LR
+    PS[PlayerShooter / ShooterAI / BossShooter] -- Pool.Get --> P[Pool<br/>ObjectPool per prefab<br/>cleared on scene load]
+    J[Juice.Spawn] -- Pool.Get --> P
+    B[PlayerBullet / BossProjectile] -- Pool.Release --> P
+    FX[PooledFx<br/>particle stopped] -- Pool.Release --> P
+
+    L[Lang<br/>Resources/Lang.txt<br/>kk / ru / en] --> LT[LocalizedText<br/>static texts]
+    L --> UI[MainMenuUI / Health / LevelLoader / BossHealth<br/>texts made in code]
+    SM[SaveManager<br/>save.json language] <--> L
+
+    A[Ads<br/>DontDestroyOnLoad] --> C[UMP consent<br/>first, every launch]
+    C --> MA[MobileAds.Initialize<br/>TEST ad units]
+    MA --> BN[Banner<br/>MainMenu, WinScreen only]
+    LL[LevelLoader.WinAndLoadNext] -- ShowInterstitialThen --> IN[Interstitial<br/>between levels, 3 min gap]
+    H[Health death] --> DS[DeathScreen]
+    DS -- ShowRewarded --> RW[Rewarded<br/>+1 life ONLY in reward callback]
+    MM[MainMenuUI] --> PR[Privacy button<br/>GitHub Pages privacy.html]
+```
+
+| Script | Job |
+|---|---|
+| Pool | `Get` instead of Instantiate, `Release` instead of Destroy; counts Created / Reused for the FPS label |
+| PooledFx | Sends a finished particle effect back to the pool |
+| Lang, LocalizedText | Language table, current language, `Changed` event; a text updates itself when the language changes |
+| Ads | Consent, init, banner / interstitial / rewarded rules in one place |
+| DeathScreen | "You died": +1 life (ad, once per try, only when an ad is ready) or Restart |
+| ExitGate | Locked (gray, red flash) → open (pulse) → pulls the player in |
+| MenuDecor | Main menu in the level style: ground, decorations, button colours |

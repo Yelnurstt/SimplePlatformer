@@ -26,6 +26,7 @@ public class Juice : MonoBehaviour
     [SerializeField] private ParticleSystem heartFx;        // small red sparkle
     [SerializeField] private ParticleSystem landDustFx;     // dust under the feet
     [SerializeField] private ParticleSystem winFx;          // confetti
+    [SerializeField] private ParticleSystem castFx;         // magic flash at the hand when shooting
 
     [Header("Shake (camera offset, decays to 0)")]
     [SerializeField] private float hitShakeTime = 0.15f;
@@ -112,6 +113,7 @@ public class Juice : MonoBehaviour
     public void Heart(Vector3 pos) { if (On) Spawn(heartFx, pos); }
     public void Land(Vector3 feet) { if (On) Spawn(landDustFx, feet); }
     public void Win(Vector3 pos) { if (On) Spawn(winFx, pos); }
+    public void Cast(Vector3 pos) { if (On) Spawn(castFx, pos); }
 
     // ---------- tools ----------
 
@@ -119,8 +121,11 @@ public class Juice : MonoBehaviour
     {
         if (prefab == null) return;
         pos.z = 0f;
-        // Play On Awake starts the burst, Stop Action: Destroy removes it
-        Instantiate(prefab, pos, Quaternion.identity);
+        // From the pool: Play On Awake starts the burst again every time
+        // it is switched on; PooledFx gives it back when the burst ends
+        GameObject fx = Pool.Get(prefab.gameObject, pos, Quaternion.identity);
+        if (!fx.TryGetComponent(out PooledFx _))
+            fx.AddComponent<PooledFx>();
     }
 
     void Shake(float time, float strength)
@@ -174,7 +179,9 @@ public class Juice : MonoBehaviour
         fpsFrames++;
         fpsTimer += Time.unscaledDeltaTime;   // real time: correct during hit stop
         if (fpsTimer < 0.5f) return;          // new text twice a second
-        fpsLabel.text = Mathf.RoundToInt(fpsFrames / fpsTimer) + " FPS · FX " + (On ? "ON" : "OFF");
+        // Pool numbers: "new" grows only at the start, then "reused" grows with every shot
+        fpsLabel.text = Mathf.RoundToInt(fpsFrames / fpsTimer) + " FPS · FX " + (On ? "ON" : "OFF")
+            + "\n<size=60%>pool: new " + Pool.Created + " · reused " + Pool.Reused + "</size>";
         fpsFrames = 0;
         fpsTimer = 0f;
     }
@@ -199,7 +206,7 @@ public class Juice : MonoBehaviour
         rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 1f);
         rt.pivot = new Vector2(0.5f, 1f);
         rt.anchoredPosition = new Vector2(0f, -12f);
-        rt.sizeDelta = new Vector2(330f, 56f);
+        rt.sizeDelta = new Vector2(360f, 80f);
         Image bg = buttonGo.AddComponent<Image>();
         bg.color = new Color(0f, 0f, 0f, 0.45f);
         Button button = buttonGo.AddComponent<Button>();

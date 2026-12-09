@@ -48,7 +48,7 @@ public class BossHealth : MonoBehaviour
     {
         if (bossHpText != null)
         {
-            bossHpText.text = "BOSS HP: " + hp + "/" + stats.maxHp;
+            bossHpText.text = Lang.T("boss_hp", hp, stats.maxHp);
         }
 
         if (bossHpBar != null)

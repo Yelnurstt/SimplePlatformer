@@ -23,6 +23,7 @@ EFFECTS = {
     "HeartFx":       (0.4, ((1, 0.25, 0.35), (1, 0.6, 0.7)), (0.2, 0.4), (1.5, 3), (0.06, 0.14), -0.3, 14, (10, 0.2)),
     "LandDustFx":    (0.4, ((0.75, 0.7, 0.6), (0.9, 0.88, 0.8)), (0.2, 0.35), (1, 2.5), (0.08, 0.16), 0.3, 12, (10, 0.25)),
     "WinFx":         (1.0, ((0.3, 1, 0.4), (1, 0.4, 0.9)),   (0.6, 0.9), (4, 8), (0.08, 0.16), 1.0,  30, (10, 0.3)),
+    "CastFx":        (0.3, ((0.4, 0.9, 1), (0.8, 0.5, 1)),   (0.12, 0.25), (1, 3), (0.06, 0.14), 0,  10, (10, 0.08)),
 }
 
 
@@ -99,7 +100,13 @@ if __name__ == "__main__":
     random.seed(13)
     template = open(FX + "HitFx.prefab").read()
     meta_template = open(FX + "HitFx.prefab.meta").read()
+    import os
     for name, spec in EFFECTS.items():
+        # Never rewrite an effect that exists: new file IDs would break the
+        # links to it in Juice.prefab (found this when adding CastFx)
+        if os.path.exists(FX + name + ".prefab"):
+            print("skip", name, "(exists)")
+            continue
         open(FX + name + ".prefab", "w").write(make(name, template, spec))
         meta = FX + name + ".prefab.meta"
         try:

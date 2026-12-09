@@ -7,6 +7,7 @@ public class BossProjectile : MonoBehaviour
 {
     [SerializeField] private float lifetime = 5f;  // s: removed after this (technical)
 
+    private float life;    // s left before the bullet goes back to the pool
     private Rigidbody2D rb;
     private Vector2 direction = Vector2.left;
     private float speed;
@@ -24,9 +25,16 @@ public class BossProjectile : MonoBehaviour
         damage = newDamage;
     }
 
-    void Start()
+    // Runs every time the bullet leaves the pool: reset its timer
+    void OnEnable()
     {
-        Destroy(gameObject, lifetime);
+        life = lifetime;
+    }
+
+    void Update()
+    {
+        life -= Time.deltaTime;
+        if (life <= 0f) Pool.Release(gameObject);
     }
 
     void FixedUpdate()
@@ -41,13 +49,13 @@ public class BossProjectile : MonoBehaviour
         if (playerHealth != null)
         {
             playerHealth.TakeDamage(damage);
-            Destroy(gameObject);
+            Pool.Release(gameObject);   // back to the pool, not Destroy
         }
         else if (other.CompareTag("Ground") ||
                  other.gameObject.layer == LayerMask.NameToLayer("Walls"))
         {
             // Ground or a wall (Walls layer) stops the bullet
-            Destroy(gameObject);
+            Pool.Release(gameObject);   // back to the pool, not Destroy
         }
     }
 }

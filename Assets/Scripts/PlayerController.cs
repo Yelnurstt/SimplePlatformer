@@ -133,7 +133,7 @@ public class PlayerController : MonoBehaviour
     {
         if (coinsText != null)
         {
-            coinsText.text = "Coins: " + coinsCollected + "/" + LevelLoader.Instance.Level.coinsToOpenExit;
+            coinsText.text = Lang.T("coins", coinsCollected, LevelLoader.Instance.Level.coinsToOpenExit);
         }
     }
 

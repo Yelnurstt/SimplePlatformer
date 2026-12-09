@@ -51,6 +51,7 @@ MonoBehaviour:
   heartFx: {fileID: 498886893322456805, guid: 72c8dd98b0e04e90434cbf26fc559a25, type: 3}
   landDustFx: {fileID: 607723194334299823, guid: 5b33199985cf3a6b2dedf12233df56d4, type: 3}
   winFx: {fileID: 401791363700038467, guid: 90bb34803c4641108cce89147da8d02e, type: 3}
+  castFx: {fileID: 510726526465555051, guid: 47b7097b9b01f7cc4302da54759f1b43, type: 3}
   hitShakeTime: 0.15
   hitShakeStrength: 0.08
   bigShakeTime: 0.25

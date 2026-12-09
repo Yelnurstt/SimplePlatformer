@@ -18,6 +18,7 @@ public class LevelLoader : MonoBehaviour
     public bool IsFinished => finished;   // won or time up: no more damage
 
     private float timeLeft;
+    private int shownSeconds = -1;   // last second written to timerText
     private bool finished;
     private string bestText = "";
 
@@ -37,7 +38,7 @@ public class LevelLoader : MonoBehaviour
         // Best time from save.json, e.g. "  Best: 34s"
         float best = SaveManager.Instance.GetBestTime(level.levelNumber);
         if (best > 0f)
-            bestText = "  Best: " + Mathf.CeilToInt(best) + "s";
+            bestText = "  " + Lang.T("best", Mathf.CeilToInt(best));
     }
 
     void Update()
@@ -46,8 +47,14 @@ public class LevelLoader : MonoBehaviour
 
         timeLeft -= Time.deltaTime;
 
-        if (timerText != null)
-            timerText.text = "Time: " + Mathf.CeilToInt(Mathf.Max(0f, timeLeft)) + bestText;
+        // New text only when the shown second changes: building a string
+        // every frame made garbage 60 times a second (GC, see pooling week)
+        int seconds = Mathf.CeilToInt(Mathf.Max(0f, timeLeft));
+        if (timerText != null && seconds != shownSeconds)
+        {
+            shownSeconds = seconds;
+            timerText.text = Lang.T("time", seconds) + bestText;
+        }
 
         if (timeLeft <= 0f)
         {
@@ -82,6 +89,12 @@ public class LevelLoader : MonoBehaviour
             Juice.Instance.Win(player.transform.position + Vector3.up);
 
         yield return new WaitForSecondsRealtime(1f);
-        SceneManager.LoadScene(level.nextScene);
+
+        // A natural break: the interstitial may show here (max once per 3 min),
+        // then the next scene loads. Never during a level.
+        if (Ads.Instance != null)
+            Ads.Instance.ShowInterstitialThen(() => SceneManager.LoadScene(level.nextScene));
+        else
+            SceneManager.LoadScene(level.nextScene);
     }
 }

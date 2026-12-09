@@ -7,6 +7,8 @@ public class BossShooter : MonoBehaviour
     public BossProjectile projectilePrefab;
     public Transform player;
     public float spawnOffset = 1.2f;   // m: bullet appears in front of the boss (technical)
+    public float range = 13f;          // m: the boss starts shooting when the player is this close
+                                       // (the level is a long run now; no bullets from off-screen)
 
     private float timer = 0f;
 
@@ -14,6 +16,12 @@ public class BossShooter : MonoBehaviour
     {
         if (player == null || projectilePrefab == null)
         {
+            return;
+        }
+
+        if (Mathf.Abs(player.position.x - transform.position.x) > range)
+        {
+            timer = 0f;   // first shot comes a full interval after the player arrives
             return;
         }
 
@@ -34,7 +42,7 @@ public class BossShooter : MonoBehaviour
         Vector3 spawnPosition = transform.position
             + (Vector3)(direction * spawnOffset);
 
-        BossProjectile bullet = Instantiate(
+        BossProjectile bullet = Pool.Get(   // reused bullet, not a new one
             projectilePrefab,
             spawnPosition,
             Quaternion.identity

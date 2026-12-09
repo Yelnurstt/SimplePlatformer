@@ -5,6 +5,7 @@ public class PlayerBullet : MonoBehaviour
 {
     [SerializeField] private float lifetime = 3f;  // s: removed after this (technical)
 
+    private float life;    // s left before the bullet goes back to the pool
     private float direction = 1f;
     private float speed;   // set by PlayerShooter from Player_Stats
     private int damage;
@@ -15,9 +16,16 @@ public class PlayerBullet : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
     }
 
-    void Start()
+    // Runs every time the bullet leaves the pool: reset its timer
+    void OnEnable()
     {
-        Destroy(gameObject, lifetime);
+        life = lifetime;
+    }
+
+    void Update()
+    {
+        life -= Time.deltaTime;
+        if (life <= 0f) Pool.Release(gameObject);
     }
 
     public void Setup(float newDirection, float newSpeed, int newDamage)
@@ -48,17 +56,17 @@ public class PlayerBullet : MonoBehaviour
         if (boss != null)
         {
             boss.TakeDamage(damage);
-            Destroy(gameObject);
+            Pool.Release(gameObject);   // back to the pool, not Destroy
         }
         else if (enemy != null)
         {
             // Patroller, Shooter or Charger
             enemy.TakeDamage(damage);
-            Destroy(gameObject);
+            Pool.Release(gameObject);   // back to the pool, not Destroy
         }
         else if (!other.isTrigger)
         {
-            Destroy(gameObject);
+            Pool.Release(gameObject);   // back to the pool, not Destroy
         }
     }
 }

@@ -68,6 +68,12 @@ public class SaveManager : MonoBehaviour
         SaveSystem.Save(Data);
     }
 
+    public void SetLanguage(string code)
+    {
+        Data.language = code;
+        SaveSystem.Save(Data);
+    }
+
     public void SetSfxVolume(float value)
     {
         Data.sfxVolume = Mathf.Clamp01(value);
